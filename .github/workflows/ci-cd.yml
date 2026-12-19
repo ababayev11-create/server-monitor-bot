@@ -1,0 +1,38 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: python -m py_compile app/*.py
+      - run: pytest -q
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t server-monitor-bot:ci .
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: [self-hosted, linux]
+    steps:
+      - name: Yeni kodu çək və konteyneri yenilə
+        run: |
+          cd "${{ vars.DEPLOY_PATH }}"
+          git pull --ff-only
+          docker compose up -d --build
+          docker image prune -f
+          docker compose ps

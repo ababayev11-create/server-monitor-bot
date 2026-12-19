@@ -1,0 +1,19 @@
+services:
+  monitor-bot:
+    build: .
+    image: server-monitor-bot:latest
+    container_name: monitor-bot
+    restart: always
+    env_file: .env
+    environment:
+      HOST_ROOT: /hostfs
+    pid: host
+    volumes:
+      - /:/hostfs:ro
+    security_opt:
+      - label:disable
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

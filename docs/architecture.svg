@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1240" height="760" fill="#ffffff"/>
+  <text x="620" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Server Monitor Bot — arxitektura</text>
+
+  <g font-size="14" fill="#0f172a">
+    <rect x="30" y="70" width="250" height="70" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="155" y="100" text-anchor="middle" font-weight="bold">Komanda üzvləri</text>
+    <text x="155" y="122" text-anchor="middle" font-size="12">kod yazır → git push</text>
+
+    <rect x="30" y="200" width="250" height="70" rx="10" fill="#f1f5f9" stroke="#475569"/>
+    <text x="155" y="230" text-anchor="middle" font-weight="bold">GitHub repo</text>
+    <text x="155" y="252" text-anchor="middle" font-size="12">kod, Dockerfile, compose</text>
+
+    <rect x="30" y="330" width="250" height="90" rx="10" fill="#f1f5f9" stroke="#475569"/>
+    <text x="155" y="358" text-anchor="middle" font-weight="bold">GitHub Actions (CI)</text>
+    <text x="155" y="380" text-anchor="middle" font-size="12">1) testlər (pytest)</text>
+    <text x="155" y="398" text-anchor="middle" font-size="12">2) docker build yoxlaması</text>
+  </g>
+  <line x1="155" y1="140" x2="155" y2="198" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="155" y1="270" x2="155" y2="328" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <text x="165" y="560" font-size="12" fill="#334155">3) deploy (CD):</text>
+  <text x="165" y="577" font-size="12" fill="#334155">runner işi götürür</text>
+
+  <rect x="330" y="60" width="560" height="680" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="350" y="88" font-size="17" font-weight="bold" fill="#991b1b">RHEL virtual maşın</text>
+
+  <rect x="350" y="102" width="520" height="40" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="610" y="127" text-anchor="middle" font-size="13">systemd → docker.service (enable: VM açılanda özü başlayır)</text>
+
+  <rect x="350" y="158" width="520" height="340" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="365" y="182" font-size="15" font-weight="bold" fill="#1d4ed8">Docker Engine</text>
+
+  <rect x="370" y="196" width="480" height="286" rx="10" fill="#ffffff" stroke="#2563eb"/>
+  <text x="385" y="220" font-size="14" font-weight="bold">Konteyner: monitor-bot  (restart: always)</text>
+  <text x="385" y="238" font-size="11" fill="#475569">python:3.12-slim, root olmayan istifadəçi, healthcheck</text>
+
+  <g font-size="12">
+    <rect x="385" y="252" width="215" height="68" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="492" y="274" text-anchor="middle" font-weight="bold">main.py</text>
+    <text x="492" y="292" text-anchor="middle">əmrlər, düyməli menyu</text>
+    <text x="492" y="308" text-anchor="middle">icazə yoxlaması</text>
+
+    <rect x="620" y="252" width="215" height="68" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="727" y="274" text-anchor="middle" font-weight="bold">JobQueue (cədvəl)</text>
+    <text x="727" y="292" text-anchor="middle">hər 60 san yoxlama</text>
+    <text x="727" y="308" text-anchor="middle">hər gün 09:00 hesabat</text>
+
+    <rect x="385" y="334" width="215" height="68" rx="8" fill="#fefce8" stroke="#ca8a04"/>
+    <text x="492" y="356" text-anchor="middle" font-weight="bold">metrics.py (psutil)</text>
+    <text x="492" y="374" text-anchor="middle">CPU, RAM, disk, uptime</text>
+    <text x="492" y="390" text-anchor="middle">proseslər, şəbəkə</text>
+
+    <rect x="620" y="334" width="215" height="68" rx="8" fill="#fefce8" stroke="#ca8a04"/>
+    <text x="727" y="356" text-anchor="middle" font-weight="bold">alerts.py</text>
+    <text x="727" y="374" text-anchor="middle">hədd, cooldown,</text>
+    <text x="727" y="390" text-anchor="middle">"normala qayıtdı"</text>
+
+    <rect x="620" y="416" width="215" height="52" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="727" y="438" text-anchor="middle">.env: token, ID-lər, hədlər</text>
+    <text x="727" y="456" text-anchor="middle" font-size="11" fill="#b91c1c">Git-də YOXDUR</text>
+  </g>
+
+  <rect x="350" y="514" width="250" height="100" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="475" y="540" text-anchor="middle" font-size="13" font-weight="bold">Host resursları</text>
+  <text x="475" y="562" text-anchor="middle" font-size="12">/proc  (pid: host)</text>
+  <text x="475" y="582" text-anchor="middle" font-size="12">/ → /hostfs  (yalnız oxuma)</text>
+  <text x="475" y="602" text-anchor="middle" font-size="11" fill="#475569">CPU, RAM, disk məlumatı</text>
+  <line x1="492" y1="514" x2="492" y2="404" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="620" y="514" width="250" height="100" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="745" y="540" text-anchor="middle" font-size="13" font-weight="bold">/opt/server-monitor-bot</text>
+  <text x="745" y="562" text-anchor="middle" font-size="12">git clone ilə gəlir</text>
+  <text x="745" y="582" text-anchor="middle" font-size="12">docker compose up -d --build</text>
+  <line x1="745" y1="514" x2="745" y2="484" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="380" y="630" width="490" height="90" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="625" y="656" text-anchor="middle" font-size="13" font-weight="bold">GitHub self-hosted runner (istəyə görə, CD)</text>
+  <text x="625" y="678" text-anchor="middle" font-size="12">git pull → docker compose up -d --build</text>
+  <text x="625" y="698" text-anchor="middle" font-size="11" fill="#475569">özü GitHub-a qoşulur, VM-ə daxil olan port lazım deyil</text>
+  <line x1="745" y1="630" x2="745" y2="616" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <path d="M155,420 L155,655 L378,655" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <rect x="960" y="210" width="250" height="100" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="1085" y="242" text-anchor="middle" font-size="14" font-weight="bold">Telegram Bot API</text>
+  <text x="1085" y="264" text-anchor="middle" font-size="12">api.telegram.org</text>
+  <text x="1085" y="284" text-anchor="middle" font-size="12">bot: @..._bot</text>
+
+  <rect x="960" y="440" width="250" height="100" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="1085" y="472" text-anchor="middle" font-size="14" font-weight="bold">İstifadəçi (Telegram)</text>
+  <text x="1085" y="494" text-anchor="middle" font-size="12">yalnız icazəli ID-lər</text>
+  <text x="1085" y="514" text-anchor="middle" font-size="12">/status, düymələr, xəbərdarlıq</text>
+
+  <line x1="852" y1="270" x2="956" y2="260" stroke="#334155" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="1085" y="182" text-anchor="middle" font-size="12" fill="#334155">HTTPS 443, long polling</text>
+  <text x="1085" y="199" text-anchor="middle" font-size="12" fill="#334155">(yalnız VM-dən çıxan bağlantı)</text>
+
+  <line x1="1085" y1="312" x2="1085" y2="436" stroke="#334155" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="1095" y="370" font-size="11" fill="#334155">əmr ↓ / cavab, alert ↑</text>
+
+  <rect x="930" y="600" width="290" height="120" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="1075" y="626" text-anchor="middle" font-size="13" font-weight="bold">Təhlükəsizlik</text>
+  <text x="945" y="650" font-size="12">• token yalnız .env-də</text>
+  <text x="945" y="670" font-size="12">• yad istifadəçiyə cavab yoxdur</text>
+  <text x="945" y="690" font-size="12">• disk yalnız oxuma (:ro)</text>
+  <text x="945" y="710" font-size="12">• xəta botu dayandırmır</text>
+</svg>
