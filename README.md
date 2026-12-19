@@ -3,7 +3,8 @@
 Serverin (RHEL virtual maşının) CPU, RAM və diskini izləyən, problem olanda Telegram-a xəbər göndərən bot.
 DevOps qrup layihəsi — **2-ci variant (avtomatlaşdırma)**, mövzu: **Server monitorinqi**.
 
-**Bot:** `@<bot_adı>_bot`
+**Bot:** `@anar_server_monitor_bot`  
+**Komanda:** Anar Babayev, Turan Kərimli, Ülvi Nəsibov
 
 ## Nə edir?
 
@@ -56,7 +57,7 @@ Konteynerin içində bot daim işləyir, `JobQueue` hər 60 saniyədən bir yoxl
 
 ```bash
 # 1. Docker və git
-git clone https://github.com/<user>/server-monitor-bot.git
+git clone https://github.com/ababayev11-create/server-monitor-bot.git
 cd server-monitor-bot
 ./scripts/install_docker_rhel.sh
 # terminaldan çıxıb yenidən girin
@@ -137,6 +138,6 @@ docs/              arxitektura diaqramı
 
 | Üzv | Etdiyi iş |
 |---|---|
-| Ad Soyad 1 | Bot kodu (main.py, alerts.py), testlər |
-| Ad Soyad 2 | Docker, docker-compose, RHEL VM quraşdırma, CI/CD |
-| Ad Soyad 3 | Arxitektura diaqramı, README, təqdimat |
+| Anar Babayev | RHEL VM, Docker quraşdırma, botun işə salınması |
+| Turan Kərimli | Bot kodu və xəbərdarlıq məntiqi |
+| Ülvi Nəsibov | Arxitektura diaqramı, README, təqdimat |
